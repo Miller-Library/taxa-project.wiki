@@ -7,27 +7,36 @@ flowchart TD
     subgraph ONE
         direction LR
         D1(Text Splitting for Tokenization) --> D2{Create Vectorstore}
-        D2 --> D3{Clean Text Pages}
+        D2 --> D3(OpenAI)
+        D3 --|Prompt for clean OCR|-->D2
+        D3 -->D4{Clean Text Pages}
     end
     subgraph TWO
         direction LR
         E1(Text Splitting for Tokenization) --> E2{Create Vectorstore}
-        E2-->E3{Clean Text w/o Bibliographies}
+        E2-->E3(OpenAI)
+        E3 --|Prompt to remove bibliography|-->E2
+        E3 -->E4{Clean Text w/o Bibliographies}
     end
-    D3 --> E1
-    E3 --> F1
+    D4 --> E1
+    E4 --> F1
+    E4 --|Archive a copy|--> N(SDR)
+    D4--|Archive a copy|--> N(SDR)
+    subgraph "Jupyter notebook"
+        F1(Text Splitting for Tokenization)--> F2{Vectorstore 1}
+        F1-->F3{Vectorstore 2}
+        F1 -->F4{Vectorstore 3}
+        F2-->F5
+        F3-->F5
+        F4-->F5
+        F5[Create a query for species occurrences] --> F6(OpenAI)
+        F5--> F7(Llama2)
+    end
 
-    F1(Text Splitting for Tokenization)--> F2{Vectorstore 1}
-    F1-->F3{Vectorstore 2}
-    F1 -->F4{Vectorstore 3}
-    F2-->I
-    F3-->I
-    F4-->I
-    I[Create a query for species occurrences] --> J1(OpenAI)
-    I--> J2(Llama2)
-    J1 --> K(Compile the extracted species occurrence data and Map between the token and its source document)
-    J2-->K
+    F6 --> K(Compile the extracted species occurrence data and Map between the token and its source document)
+    F7-->K
     K-->L{Output JSON}
     L -->|Link occurrences to the original document|M(Validation App)
+    O[Input from Amanda and Nicole to tweak the prompt] -->F5
 
 ```
