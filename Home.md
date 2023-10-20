@@ -1,4 +1,5 @@
 ```mermaid
+
 flowchart TD
     A["Perform OCR Using Tesseract"] -->|"Use a tool or library (e.g., PyPDF2 or PDFMiner) to extract text."| B(PDF to Text Conversion)
     B --> C(Output datasets)
@@ -31,12 +32,10 @@ flowchart TD
         F5[Create a query for species occurrences] --> F6(OpenAI)
         F5--> F7(Llama2)
     end
-
     F6 --> K(Compile the extracted species occurrence data and Map between the token and its source document)
     F7-->K
     K-->L{Output JSON}
     L -->|Link occurrences to the original document|M(Validation App)
     O[Input from Amanda and Nicole to tweak the prompt] -->F5
-
 
 ```
