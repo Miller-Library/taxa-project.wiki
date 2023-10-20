@@ -1,5 +1,4 @@
 ```mermaid
-
 flowchart TD
     A["Perform OCR Using Tesseract"] -->|"Use a tool or library (e.g., PyPDF2 or PDFMiner) to extract text."| B(PDF to Text Conversion)
     B --> C(Output datasets)
@@ -22,7 +21,7 @@ flowchart TD
     E4 --> F1
     E4 --|Archive a copy|--> N(SDR)
     D4--|Archive a copy|--> N(SDR)
-    subgraph "Jupyter notebook"
+    subgraph Jupyter-notebook
         F1(Text Splitting for Tokenization)--> F2{Vectorstore 1}
         F1-->F3{Vectorstore 2}
         F1 -->F4{Vectorstore 3}
@@ -37,5 +36,4 @@ flowchart TD
     K-->L{Output JSON}
     L -->|Link occurrences to the original document|M(Validation App)
     O[Input from Amanda and Nicole to tweak the prompt] -->F5
-
 ```
