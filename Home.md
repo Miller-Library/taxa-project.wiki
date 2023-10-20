@@ -35,5 +35,7 @@ flowchart TD
     F7-->K
     K-->L{Output JSON}
     L -->|Link occurrences to the original document|M(Validation App)
-    O[Input from Amanda and Nicole to tweak the prompt] -->F5
+    P[Input from Amanda and Nicole to tweak the prompt] -->F5
+
+
 ```
