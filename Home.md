@@ -1,41 +1,4 @@
-```mermaid
-flowchart TD
-    A["Perform OCR Using Tesseract"] -->|"Use a tool or library (e.g., PyPDF2 or PDFMiner) to extract text."| B(PDF to Text Conversion)
-    B --> C(Output datasets)
-    C -->D1
-    subgraph ONE
-        direction LR
-        D1(Text Splitting for Tokenization) --> D2{Create Vectorstore}
-        D2 --> D3(OpenAI)
-        D3 --|Prompt for clean OCR|-->D2
-        D3 -->D4{Clean Text Pages}
-    end
-    subgraph TWO
-        direction LR
-        E1(Text Splitting for Tokenization) --> E2{Create Vectorstore}
-        E2-->E3(OpenAI)
-        E3 --|Prompt to remove bibliography|-->E2
-        E3 -->E4{Clean Text w/o Bibliographies}
-    end
-    D4 --> E1
-    E4 --> F1
-    E4 --|Archive a copy|--> N(SDR)
-    D4--|Archive a copy|--> N(SDR)
-    subgraph Jupyter-notebook
-        F1(Text Splitting for Tokenization)--> F2{Vectorstore 1}
-        F1-->F3{Vectorstore 2}
-        F1 -->F4{Vectorstore 3}
-        F2-->F5
-        F3-->F5
-        F4-->F5
-        F5[Create a query for species occurrences] --> F6(OpenAI)
-        F5--> F7(Llama2)
-    end
-    F6 --> K(Compile the extracted species occurrence data and Map between the token and its source document)
-    F7-->K
-    K-->L{Output JSON}
-    L -->|Link occurrences to the original document|M(Validation App)
-    P[Input from Amanda and Nicole to tweak the prompt] -->F5
+
+[![](https://mermaid.ink/img/pako:eNqNVMFu4jAQ_ZWRT0Fqu2qgXYlDJUoSqS0FVGj30PRgkgEsEjtrO-2ywL-v7aRtoJXYSAh75vnNvJmxNyQRKZIumWfiLVlSqWEaxBzM13uOyRjlXMgcRv0HeFSML2CKSqGkiY7JC5yeXm1j8qgQKGghMhASMjaTVK7Bw7PF2QmM1-Mg8q3D_N8zjrJloIB_tCUBbRZnMdnCtWf81jM1FugL_opSMcFbVTLXNhb0vVGpi1JDSjVVqFXt7VtvcF5tVDlbSFosYTQMK4v9UiYx0YYQBg-f1uDcc_EmRca0tvqMXJiKFXL2l1p4ywUO_E1fItUIT4ZFSGV-uGvw-BWs7Y0K5L2bVsPVNq7tWIq80I49yZByW9GtTdo_QF4FnU3fIVxiY7pAVQdCnh4onP4aHVMY_qfC8IjC0Deo8Bt9YVOf6Z_EXLwizNgsY8KlubZCQ__gyFW4J_Tth4DrzzPsq-qgUyVatzmstlFzu-3JZMle7TgmonBxYehNgofWO8VxzEdxY3JbFmuNErjQOBNiFZNPDdHxurr0_E2jnnC-azIYQNTe8_t7fisw6uwB2k2AbUl00TC0Dw2dQ8PFc91lCr9LNNfUZq0KTEzBQSRJKSXyBNVLVdzLr_2OLpznpzfIaE791kGXokt38s7rm4FgGYJe4vttx_SbUO4uA-Up3NMCZqjfELk7pW0xnYdpBUqU0qJFUubIdR03-mmi3VXrO7McbOoX4nYyGta1Grh3asD4qqnQzqqNIiRbME6zD-btvfdEM5a6JkKvKOpQo-cbbpnnZtShl5u8qrSHLBFWp6F7Q7pypIW7Dq6ItvzkhOQoc8pS89JuLF1MDCzHmHTNMsU5LTNtx2tnoLTUYrLmCelqWeIJKQuTCwaMmrnMSXdOM_VhDVNm5qI27v4BiKXIqA?type=png)](https://mermaid.live/edit#pako:eNqNVMFu4jAQ_ZWRT0Fqu2qgXYlDJUoSqS0FVGj30PRgkgEsEjtrO-2ywL-v7aRtoJXYSAh75vnNvJmxNyQRKZIumWfiLVlSqWEaxBzM13uOyRjlXMgcRv0HeFSML2CKSqGkiY7JC5yeXm1j8qgQKGghMhASMjaTVK7Bw7PF2QmM1-Mg8q3D_N8zjrJloIB_tCUBbRZnMdnCtWf81jM1FugL_opSMcFbVTLXNhb0vVGpi1JDSjVVqFXt7VtvcF5tVDlbSFosYTQMK4v9UiYx0YYQBg-f1uDcc_EmRca0tvqMXJiKFXL2l1p4ywUO_E1fItUIT4ZFSGV-uGvw-BWs7Y0K5L2bVsPVNq7tWIq80I49yZByW9GtTdo_QF4FnU3fIVxiY7pAVQdCnh4onP4aHVMY_qfC8IjC0Deo8Bt9YVOf6Z_EXLwizNgsY8KlubZCQ__gyFW4J_Tth4DrzzPsq-qgUyVatzmstlFzu-3JZMle7TgmonBxYehNgofWO8VxzEdxY3JbFmuNErjQOBNiFZNPDdHxurr0_E2jnnC-azIYQNTe8_t7fisw6uwB2k2AbUl00TC0Dw2dQ8PFc91lCr9LNNfUZq0KTEzBQSRJKSXyBNVLVdzLr_2OLpznpzfIaE791kGXokt38s7rm4FgGYJe4vttx_SbUO4uA-Up3NMCZqjfELk7pW0xnYdpBUqU0qJFUubIdR03-mmi3VXrO7McbOoX4nYyGta1Grh3asD4qqnQzqqNIiRbME6zD-btvfdEM5a6JkKvKOpQo-cbbpnnZtShl5u8qrSHLBFWp6F7Q7pypIW7Dq6ItvzkhOQoc8pS89JuLF1MDCzHmHTNMsU5LTNtx2tnoLTUYrLmCelqWeIJKQuTCwaMmrnMSXdOM_VhDVNm5qI27v4BiKXIqA)
 
 
-```
